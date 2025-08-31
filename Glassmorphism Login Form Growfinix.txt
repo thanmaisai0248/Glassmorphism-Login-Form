@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glassmorphism Login Form </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <form id="loginForm" class="glass-form" novalidate>
+      <h2>Login</h2>
+      <div class="form-group">
+        <input
+          type="text"
+          id="username"
+          placeholder="Username or Email"
+          autocomplete="username"
+        />
+        <span class="error-message" id="usernameError"></span>
+      </div>
+      <div class="form-group">
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+        />
+        <span class="error-message" id="passwordError"></span>
+      </div>
+      <button type="submit" id="submit
+
+
+
+
+
+
+/* Glassmorphism background */
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Center the container */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Glassmorphism form */
+.glass-form {
+  width: 100%;
+  padding: 30px 25px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(9px);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: fadeIn 1.3s 1;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.glass-form h2 {
+  margin-bottom: 24px;
+  color: #232a34;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid #e3e3e3;
+  border-radius: 9px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.25s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border: 1.5px solid #0078d7;
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.12);
+}
+
+/* Error messages */
+.error-message {
+  display: block;
+  font-size: 13px;
+  color: #e8505b;
+  margin-top: 5px;
+  min-height: 17px;
+  transition: color 0.3s;
+}
+
+/* Submit Button */
+#submitBtn {
+  padding: 12px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(90deg, #0078d7, #38a3a5);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.18s, background 0.25s;
+  margin-top: 10px;
+  box-shadow: 0 2px 9px rgba(0, 120, 215, 0.14);
+}
+
+#submitBtn:hover,
+#submitBtn:active {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #38a3a5, #0078d7);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .glass-form {
+    padding: 20px 10px;
+  }
+}
+
+
+
+
+
+
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const username = document.getElementById('username');
+  const password = document.getElementById('password');
+
+  clearErrors();
+
+  let valid = true;
+
+  // Username validation
+  if (!username.value.trim()) {
+    valid = false;
+    showError('username', 'Username or Email is required');
+  } else if (!validateEmail(username.value.trim()) && !validateUsername(username.value.trim())) {
+    valid = false;
+    showError('username', 'Enter a valid Email or Username');
+  }
+
+  // Password validation
+  if (!password.value.trim()) {
+    valid = false;
+    showError('password', 'Password is required');
+  } else if (password.value.trim().length < 6) {
+    valid = false;
+    showError('password', 'Password must be at least 6 characters');
+  }
+
+  if (valid) {
+    alert('Login successful!');
+    this.reset();
+  }
+});
+
+function clearErrors() {
+  document.getElementById('usernameError').textContent = '';
+  document.getElementById('passwordError').textContent = '';
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validateUsername(username) {
+  return /^[a-zA-Z0-9]{3,}$/.test(username);
+}
+
+function showError(field, message) {
+  const el = document.getElementById(field + 'Error');
+  el.textContent = message;
+  el.style.color = '#e8505b';
+  el.animate(
+    [
+      { transform: 'translateY(0)' },
+      { transform: 'translateY(-5px)' },
+      { transform: 'translateY(0)' },
+    ],
+    { duration: 260 }
+  );
+}
+
